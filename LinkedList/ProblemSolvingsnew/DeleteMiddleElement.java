@@ -1,21 +1,17 @@
-package ProblemSolving;
+package ProblemSolvingsnew;
 
-public class deleteMiddleNode {
-    public static class Node{
+public class DeleteMiddleElement {
+    static class Node{
         int data;
         Node next;
         Node(int data){
             this.data = data;
         }
     }
-    public static Node deleteMidElement(Node head){
+    static Node deleteMiddle(Node head){
+        if(head.next == null) return  null;
         Node slow = head;
         Node fast = head;
-
-        if (head.next == null){
-            return null;
-        }
-
         while (fast.next.next != null && fast.next.next.next != null){
             slow = slow.next;
             fast = fast.next.next;
@@ -26,10 +22,9 @@ public class deleteMiddleNode {
     static void display(Node head){
         Node temp = head;
         while (temp != null){
-            System.out.print(temp.data+" -> ");
+            System.out.print(temp.data+" ");
             temp = temp.next;
         }
-        System.out.print("NULL");
         System.out.println();
     }
     public static void main(String[] args) {
@@ -38,14 +33,13 @@ public class deleteMiddleNode {
         Node c = new Node(30);
         Node d = new Node(40);
         Node e = new Node(50);
-
         a.next = b;
         b.next = c;
         c.next = d;
         d.next = e;
 
         display(a);
-      a = deleteMidElement(a);
+        deleteMiddle(a);
         display(a);
     }
 }
